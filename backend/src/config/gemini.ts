@@ -313,7 +313,7 @@ function generateIntelligentFallback(
     return JSON.stringify({ status: 'success', message: 'Processed intelligent fallback response.' });
   }
 
-  return `### LifeOS Plan
+  return `### Meridian Plan
 
 Based on your study schedule, budget, and calendar commitments:
 

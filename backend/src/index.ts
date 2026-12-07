@@ -25,14 +25,14 @@ app.get('/', (req, res) => {
     <html lang="en">
     <head>
       <meta charset="UTF-8">
-      <title>AI LifeOS Backend API</title>
+      <title>Meridian Backend API</title>
       <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; color: #0f172a; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
-        .card { background: white; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; max-width: 520px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); text-align: center; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f4f7fb; color: #0f172a; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+        .card { background: white; border: 1px solid #e2e8f0; border-radius: 20px; padding: 40px; max-width: 520px; box-shadow: 0 4px 12px rgba(15,23,42,0.06); text-align: center; }
         .badge { display: inline-block; background: #ecfdf5; color: #047857; font-weight: 700; font-size: 12px; padding: 4px 12px; border-radius: 9999px; border: 1px solid #a7f3d0; margin-bottom: 16px; }
         h1 { font-size: 24px; font-weight: 800; margin: 0 0 8px; }
         p { color: #64748b; font-size: 14px; line-height: 1.6; margin: 0 0 24px; }
-        .btn { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #2563eb, #4f46e5); color: white; text-decoration: none; font-weight: 700; font-size: 14px; padding: 14px 28px; border-radius: 14px; box-shadow: 0 4px 12px rgba(37,99,235,0.25); transition: opacity 0.2s; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; background: #2563eb; color: white; text-decoration: none; font-weight: 700; font-size: 14px; padding: 14px 28px; border-radius: 12px; box-shadow: 0 4px 12px rgba(37,99,235,0.25); transition: opacity 0.2s; }
         .btn:hover { opacity: 0.9; }
         .endpoints { margin-top: 24px; padding-top: 20px; border-top: 1px solid #f1f5f9; text-align: left; font-size: 12px; color: #64748b; }
         code { background: #f1f5f9; padding: 2px 6px; border-radius: 6px; font-family: monospace; color: #0f172a; }
@@ -41,9 +41,9 @@ app.get('/', (req, res) => {
     <body>
       <div class="card">
         <div class="badge">● Backend Server Online (Port 5000)</div>
-        <h1>AI LifeOS API Server</h1>
-        <p>You are viewing the backend REST API server. To open the full interactive user interface and dashboard, go to the frontend web app on <strong>Port 3000</strong>.</p>
-        <a href="http://localhost:3000" class="btn">👉 Open Frontend UI (http://localhost:3000)</a>
+        <h1>Meridian API Server</h1>
+        <p>You are viewing the backend REST API server. To open the Meridian web workspace, go to the frontend app on <strong>Port 3000</strong>.</p>
+        <a href="http://localhost:3000" class="btn">Open Meridian Workspace (http://localhost:3000)</a>
         <div class="endpoints">
           <strong>Health Endpoint:</strong> <code>GET /api/health</code><br>
           <strong>API Base:</strong> <code>http://localhost:5000/api/*</code>
@@ -61,7 +61,7 @@ app.get('/api/health', (req, res) => {
 
   res.json({
     status: 'healthy',
-    platform: 'LifeOS Personal Workspace',
+    platform: 'Meridian Personal Workspace',
     timestamp: new Date().toISOString(),
     version: '1.0.0',
     integrations: {

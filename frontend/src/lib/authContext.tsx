@@ -17,14 +17,14 @@ interface AuthContextType {
 
 const ADMIN_PROFILE: UserProfile = {
   id: 'admin-0000-0000-0000-000000000000',
-  email: 'moin@lifeos.ai',
+  email: 'moin@meridian.app',
   full_name: 'Moin Sheikh',
   role: 'admin',
 };
 
 const DEMO_PROFILE: UserProfile = {
   id: '00000000-0000-0000-0000-000000000001',
-  email: 'alex.lifeos@example.com',
+  email: 'alex@meridian.app',
   full_name: 'Alex Vance',
   role: 'user',
 };
@@ -45,13 +45,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const savedUser = localStorage.getItem('lifeos_user');
+    const savedUser = localStorage.getItem('meridian_user') || localStorage.getItem('lifeos_user');
     if (savedUser) {
       try {
         const parsed: UserProfile = JSON.parse(savedUser);
         setUser(parsed);
         setAuthToken(parsed.role === 'admin' ? 'admin-token' : 'demo-token');
       } catch {
+        localStorage.removeItem('meridian_user');
         localStorage.removeItem('lifeos_user');
       }
     }
@@ -61,8 +62,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const login = async (identifier: string, pass: string): Promise<{ success: boolean; error?: string }> => {
     const cleanId = identifier.trim().toLowerCase();
 
-    // Admin credentials for Moin Sheikh
     const isAdminIdentifier =
+      cleanId === 'moin@meridian.app' ||
       cleanId === 'moin@lifeos.ai' ||
       cleanId === 'moin' ||
       cleanId === 'moin sheikh' ||
@@ -74,7 +75,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       }
       setUser(ADMIN_PROFILE);
       setAuthToken('admin-token');
-      localStorage.setItem('lifeos_user', JSON.stringify(ADMIN_PROFILE));
+      localStorage.setItem('meridian_user', JSON.stringify(ADMIN_PROFILE));
       return { success: true };
     }
 
@@ -82,25 +83,25 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       return { success: false, error: 'Please enter both email/username and password.' };
     }
 
-    if (cleanId === 'alex.lifeos@example.com') {
+    if (cleanId === 'alex@meridian.app' || cleanId === 'alex.lifeos@example.com') {
       if (pass !== 'user123') {
         return { success: false, error: 'Incorrect password for demo user.' };
       }
       setUser(DEMO_PROFILE);
       setAuthToken('demo-token');
-      localStorage.setItem('lifeos_user', JSON.stringify(DEMO_PROFILE));
+      localStorage.setItem('meridian_user', JSON.stringify(DEMO_PROFILE));
       return { success: true };
     }
 
     const newUser: UserProfile = {
       id: `usr-${Date.now()}`,
-      email: cleanId.includes('@') ? cleanId : `${cleanId}@lifeos.ai`,
+      email: cleanId.includes('@') ? cleanId : `${cleanId}@meridian.app`,
       full_name: cleanId.split('@')[0],
       role: 'user',
     };
     setUser(newUser);
     setAuthToken('demo-token');
-    localStorage.setItem('lifeos_user', JSON.stringify(newUser));
+    localStorage.setItem('meridian_user', JSON.stringify(newUser));
     return { success: true };
   };
 
@@ -118,24 +119,25 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     };
     setUser(newUser);
     setAuthToken('demo-token');
-    localStorage.setItem('lifeos_user', JSON.stringify(newUser));
+    localStorage.setItem('meridian_user', JSON.stringify(newUser));
     return { success: true };
   };
 
   const loginAsAdmin = () => {
     setUser(ADMIN_PROFILE);
     setAuthToken('admin-token');
-    localStorage.setItem('lifeos_user', JSON.stringify(ADMIN_PROFILE));
+    localStorage.setItem('meridian_user', JSON.stringify(ADMIN_PROFILE));
   };
 
   const loginDemo = () => {
     setUser(DEMO_PROFILE);
     setAuthToken('demo-token');
-    localStorage.setItem('lifeos_user', JSON.stringify(DEMO_PROFILE));
+    localStorage.setItem('meridian_user', JSON.stringify(DEMO_PROFILE));
   };
 
   const logout = () => {
     setUser(null);
+    localStorage.removeItem('meridian_user');
     localStorage.removeItem('lifeos_user');
     setAuthToken(null);
   };

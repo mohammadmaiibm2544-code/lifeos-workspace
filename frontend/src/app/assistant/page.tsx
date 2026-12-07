@@ -28,7 +28,7 @@ export default function AssistantPage() {
     {
       id: 'init-1',
       sender: 'assistant',
-      text: `Hi! Ask anything about your finances, study notes, projects, or schedule. I can pull data across modules and check for calendar or budget conflicts before answering.\n\nExamples:\n- "I have an exam Friday and ₹2,000 left for this month. Plan my week."\n- "How much did I spend this month and what is my runway?"\n- "What weak study topics should I prioritize today?"`,
+      text: `Hi! Ask anything about your finances, study notes, projects, or schedule. Meridian pulls data across your modules and checks for calendar or budget conflicts before answering.\n\nExamples:\n- "I have an exam Friday and ₹2,000 left for this month. Plan my week."\n- "How much did I spend this month and what is my runway?"\n- "What weak study topics should I prioritize today?"`,
       timestamp: new Date().toISOString(),
     },
   ]);
@@ -112,19 +112,19 @@ export default function AssistantPage() {
       {/* Main Chat Area */}
       <div className="xl:col-span-3 flex flex-col studio-card overflow-hidden">
         {/* Chat Header */}
-        <div className="flex items-center justify-between border-b border-[#e5e1d8] bg-[#faf8f4] px-6 py-4">
+        <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50/70 px-6 py-4">
           <div className="flex items-center space-x-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-stone-900 text-white">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white shadow-xs">
               <MessageSquare className="h-4 w-4" />
             </div>
             <div>
-              <h2 className="text-base font-semibold text-stone-900">Workspace Assistant</h2>
-              <p className="text-xs text-stone-500">
+              <h2 className="text-base font-semibold text-slate-900">Meridian Assistant</h2>
+              <p className="text-xs text-slate-500">
                 Queries Finance, Study, Projects, and Calendar with conflict verification
               </p>
             </div>
           </div>
-          <span className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-medium text-teal-800 border border-teal-200/80">
+          <span className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 border border-emerald-200">
             <ShieldCheck className="h-3.5 w-3.5" /> Conflict Check On
           </span>
         </div>
@@ -139,33 +139,33 @@ export default function AssistantPage() {
               }`}
             >
               {msg.sender === 'assistant' && (
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-stone-100 text-stone-800 border border-[#e5e1d8] text-sm font-semibold">
-                  L
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 border border-blue-200 text-sm font-bold">
+                  M
                 </div>
               )}
 
               <div
                 className={`max-w-2xl rounded-2xl p-4 text-[15px] leading-relaxed space-y-3 ${
                   msg.sender === 'user'
-                    ? 'bg-stone-900 text-white rounded-tr-xs'
-                    : 'bg-[#faf8f4] text-stone-800 border border-[#e5e1d8] rounded-tl-xs'
+                    ? 'bg-blue-600 text-white rounded-tr-xs shadow-sm'
+                    : 'bg-slate-50/80 text-slate-800 border border-slate-200 rounded-tl-xs'
                 }`}
               >
                 {msg.toolsCalled && msg.toolsCalled.length > 0 && (
-                  <div className="flex flex-wrap items-center gap-2 pb-2.5 border-b border-stone-200/80">
-                    <span className="text-xs font-medium text-stone-400">Checked:</span>
+                  <div className="flex flex-wrap items-center gap-2 pb-2.5 border-b border-slate-200/80">
+                    <span className="text-xs font-medium text-slate-400">Checked:</span>
                     {msg.toolsCalled.map((t) => (
                       <span
                         key={t}
-                        className="rounded-md bg-white px-2.5 py-0.5 text-xs font-mono text-stone-700 border border-stone-200"
+                        className="rounded-md bg-blue-50 px-2.5 py-0.5 text-xs font-mono text-blue-700 border border-blue-200"
                       >
                         {t}
                       </span>
                     ))}
 
                     {msg.verification && (
-                      <span className="rounded-md bg-teal-50 px-2.5 py-0.5 text-xs font-mono font-medium text-teal-800 border border-teal-200 flex items-center gap-1">
-                        <Check className="h-3.5 w-3.5 text-teal-700" />
+                      <span className="rounded-md bg-emerald-50 px-2.5 py-0.5 text-xs font-mono font-medium text-emerald-700 border border-emerald-200 flex items-center gap-1">
+                        <Check className="h-3.5 w-3.5 text-emerald-600" />
                         Verified ({msg.verification.confidenceScore}%)
                       </span>
                     )}
@@ -176,7 +176,7 @@ export default function AssistantPage() {
 
                 <div
                   className={`text-xs tabular-nums ${
-                    msg.sender === 'user' ? 'text-stone-400 text-right' : 'text-stone-400'
+                    msg.sender === 'user' ? 'text-blue-100 text-right' : 'text-slate-400'
                   }`}
                 >
                   {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
@@ -184,7 +184,7 @@ export default function AssistantPage() {
               </div>
 
               {msg.sender === 'user' && (
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-white text-xs">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-teal-500 text-white text-xs">
                   <User className="h-4 w-4" />
                 </div>
               )}
@@ -193,15 +193,15 @@ export default function AssistantPage() {
 
           {loading && (
             <div className="flex items-start space-x-3">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-stone-100 text-stone-700 border border-[#e5e1d8] text-sm font-semibold">
-                L
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 border border-blue-200 text-sm font-bold">
+                M
               </div>
-              <div className="rounded-2xl rounded-tl-xs border border-[#e5e1d8] bg-[#faf8f4] p-4 space-y-1.5 max-w-md">
-                <div className="flex items-center space-x-2 text-sm font-medium text-stone-800">
-                  <Loader2 className="h-4 w-4 animate-spin text-teal-700" />
+              <div className="rounded-2xl rounded-tl-xs border border-blue-200 bg-blue-50/40 p-4 space-y-1.5 max-w-md">
+                <div className="flex items-center space-x-2 text-sm font-medium text-blue-800">
+                  <Loader2 className="h-4 w-4 animate-spin text-blue-600" />
                   <span>Gathering context across modules...</span>
                 </div>
-                <p className="text-xs text-stone-500">
+                <p className="text-xs text-slate-500">
                   Checking records and verifying schedule constraints.
                 </p>
               </div>
@@ -212,14 +212,14 @@ export default function AssistantPage() {
         </div>
 
         {/* Suggested Prompts */}
-        <div className="px-6 py-3 bg-[#faf8f4] border-t border-[#e5e1d8] overflow-x-auto flex items-center space-x-2">
-          <span className="text-xs font-medium text-stone-400 shrink-0">Prompts:</span>
+        <div className="px-6 py-3 bg-slate-50/70 border-t border-slate-200 overflow-x-auto flex items-center space-x-2">
+          <span className="text-xs font-medium text-slate-400 shrink-0">Prompts:</span>
           {samplePrompts.map((p, idx) => (
             <button
               key={idx}
               onClick={() => handleSend(p)}
               disabled={loading}
-              className="shrink-0 rounded-lg border border-[#e5e1d8] bg-white px-3 py-1.5 text-xs text-stone-600 hover:border-stone-300 hover:text-stone-900 transition disabled:opacity-50"
+              className="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-600 hover:border-blue-300 hover:text-blue-700 transition disabled:opacity-50"
             >
               {p.slice(0, 44)}...
             </button>
@@ -227,7 +227,7 @@ export default function AssistantPage() {
         </div>
 
         {/* Input Bar */}
-        <div className="p-4 bg-white border-t border-[#e5e1d8]">
+        <div className="p-4 bg-white border-t border-slate-200">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -241,12 +241,12 @@ export default function AssistantPage() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               disabled={loading}
-              className="flex-1 rounded-xl border border-[#e5e1d8] bg-[#faf8f4] px-4 py-3 text-sm text-stone-900 placeholder-stone-400 focus:bg-white focus:border-teal-700 focus:outline-none transition disabled:opacity-50"
+              className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none transition disabled:opacity-50"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
-              className="flex items-center justify-center rounded-xl bg-stone-900 px-5 py-3 text-sm font-medium text-white hover:bg-stone-800 transition disabled:opacity-50"
+              className="flex items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white hover:bg-blue-700 transition disabled:opacity-50 shadow-xs"
             >
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
             </button>
@@ -254,20 +254,20 @@ export default function AssistantPage() {
         </div>
       </div>
 
-      {/* Right Column: Saved Context & Execution Steps */}
+      {/* Right Column */}
       <div className="space-y-5">
         <div className="studio-card p-5 space-y-3.5">
-          <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <div className="flex items-center space-x-2">
-              <Bookmark className="h-4 w-4 text-amber-700" />
-              <h3 className="text-sm font-semibold text-stone-900">Saved Preferences</h3>
+              <Bookmark className="h-4 w-4 text-amber-500" />
+              <h3 className="text-sm font-semibold text-slate-900">Saved Preferences</h3>
             </div>
-            <span className="rounded-md bg-stone-100 px-2 py-0.5 text-xs font-mono text-stone-500">
+            <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-mono text-slate-500">
               memory
             </span>
           </div>
 
-          <p className="text-xs text-stone-500 leading-relaxed">
+          <p className="text-xs text-slate-500 leading-relaxed">
             Rules and preferences remembered across conversations.
           </p>
 
@@ -275,15 +275,15 @@ export default function AssistantPage() {
             {memories.map((m: any) => (
               <div
                 key={m.id}
-                className="rounded-xl border border-[#e5e1d8] bg-[#faf8f4] p-3 text-xs space-y-1"
+                className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-xs space-y-1"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-stone-800 font-mono">{m.key}</span>
-                  <span className="rounded bg-stone-200/70 px-1.5 py-0.5 text-[11px] font-mono text-stone-600">
+                  <span className="font-semibold text-blue-700 font-mono">{m.key}</span>
+                  <span className="rounded bg-white px-1.5 py-0.5 text-[11px] font-mono text-slate-600 border border-slate-200">
                     {m.category}
                   </span>
                 </div>
-                <p className="text-xs text-stone-600 leading-snug">{m.value}</p>
+                <p className="text-xs text-slate-600 leading-snug">{m.value}</p>
               </div>
             ))}
           </div>
@@ -291,24 +291,24 @@ export default function AssistantPage() {
 
         <div className="studio-card p-5 space-y-3">
           <div className="flex items-center space-x-2">
-            <ShieldCheck className="h-4 w-4 text-teal-700" />
-            <h3 className="text-sm font-semibold text-stone-900">How Queries Run</h3>
+            <ShieldCheck className="h-4 w-4 text-emerald-600" />
+            <h3 className="text-sm font-semibold text-slate-900">How Queries Run</h3>
           </div>
 
-          <ol className="space-y-2 text-xs text-stone-600">
-            <li className="rounded-lg bg-[#faf8f4] px-3 py-2 border border-[#e5e1d8]">
+          <ol className="space-y-2 text-xs text-slate-600">
+            <li className="rounded-lg bg-slate-50 px-3 py-2 border border-slate-200">
               1. Load saved user constraints
             </li>
-            <li className="rounded-lg bg-[#faf8f4] px-3 py-2 border border-[#e5e1d8]">
+            <li className="rounded-lg bg-slate-50 px-3 py-2 border border-slate-200">
               2. Query relevant module tables
             </li>
-            <li className="rounded-lg bg-[#faf8f4] px-3 py-2 border border-[#e5e1d8]">
+            <li className="rounded-lg bg-slate-50 px-3 py-2 border border-slate-200">
               3. Draft combined schedule or answer
             </li>
-            <li className="rounded-lg bg-teal-50/70 px-3 py-2 border border-teal-200/80 text-teal-900 font-medium">
+            <li className="rounded-lg bg-emerald-50 px-3 py-2 border border-emerald-200 text-emerald-800 font-medium">
               4. Check calendar & budget conflicts
             </li>
-            <li className="rounded-lg bg-[#faf8f4] px-3 py-2 border border-[#e5e1d8]">
+            <li className="rounded-lg bg-slate-50 px-3 py-2 border border-slate-200">
               5. Log activity & update memory
             </li>
           </ol>

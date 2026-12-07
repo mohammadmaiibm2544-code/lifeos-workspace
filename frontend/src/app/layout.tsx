@@ -28,15 +28,15 @@ function AppShell({
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#f5f3ee] text-sm font-medium text-stone-500">
-        Loading workspace...
+      <div className="min-h-screen flex items-center justify-center bg-[#f4f7fb] text-sm font-medium text-slate-500">
+        Loading Meridian...
       </div>
     );
   }
 
   if (!user && !isAuthRoute) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#f5f3ee] text-sm font-medium text-stone-500">
+      <div className="min-h-screen flex items-center justify-center bg-[#f4f7fb] text-sm font-medium text-slate-500">
         Redirecting to sign in...
       </div>
     );
@@ -78,10 +78,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <title>LifeOS — Personal Workspace</title>
+        <title>Meridian — Personal Workspace</title>
         <meta
           name="description"
-          content="Personal operating workspace connecting finances, study notes, projects, tasks, and scheduling."
+          content="Meridian personal workspace unifying finances, study & active recall, projects, tasks, and calendar."
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -90,7 +90,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#f5f3ee] text-stone-900 min-h-screen antialiased selection:bg-teal-700 selection:text-white">
+      <body className="bg-[#f4f7fb] text-slate-900 min-h-screen antialiased selection:bg-blue-600 selection:text-white">
         <AuthProvider>
           <AppShell onOpenCommandPalette={() => setCommandPaletteOpen(true)}>
             {children}

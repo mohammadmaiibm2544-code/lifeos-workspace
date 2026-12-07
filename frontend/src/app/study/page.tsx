@@ -39,18 +39,15 @@ export default function StudyPage() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
 
-  // Upload states
   const [uploading, setUploading] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [docTitle, setDocTitle] = useState('');
   const [rawTextInput, setRawTextInput] = useState('');
 
-  // Flashcard deck state
   const [currentCardIdx, setCurrentCardIdx] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
   const [reviewingCard, setReviewingCard] = useState(false);
 
-  // Quiz state
   const [currentQuizIdx, setCurrentQuizIdx] = useState(0);
   const [selectedOptionIdx, setSelectedOptionIdx] = useState<number | null>(null);
   const [quizResult, setQuizResult] = useState<{
@@ -209,22 +206,22 @@ export default function StudyPage() {
   return (
     <div className="space-y-7">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[#e5e1d8]">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-stone-900">
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900">
             Study & Active Recall
           </h1>
-          <p className="text-sm text-stone-500 mt-1.5">
+          <p className="text-sm text-slate-500 mt-1.5">
             Upload PDFs or notes to generate flashcards, practice quizzes, and adaptive review plans.
           </p>
         </div>
 
         {analytics && (
           <div className="flex flex-wrap items-center gap-2.5 text-sm">
-            <span className="rounded-xl border border-[#e5e1d8] bg-white px-3.5 py-2 font-medium text-stone-700 tabular-nums">
+            <span className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 font-medium text-slate-700 tabular-nums">
               {analytics.totalFlashcards} cards · {analytics.totalMCQs} quiz questions
             </span>
-            <span className="rounded-xl border border-teal-200 bg-teal-50 px-3.5 py-2 font-semibold text-teal-800 tabular-nums">
+            <span className="rounded-xl border border-violet-200 bg-violet-50 px-3.5 py-2 font-semibold text-violet-700 tabular-nums">
               Accuracy: {analytics.overallAccuracy}%
             </span>
           </div>
@@ -245,12 +242,12 @@ export default function StudyPage() {
       )}
 
       {statusMsg && (
-        <div className="rounded-xl border border-teal-200 bg-teal-50/75 px-4 py-3.5 text-sm text-teal-900 flex items-center justify-between">
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-sm text-emerald-900 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <CheckCircle2 className="h-4 w-4 text-teal-700 shrink-0" />
+            <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
             <span>{statusMsg}</span>
           </div>
-          <button onClick={() => setStatusMsg(null)} className="text-teal-700 font-medium hover:underline">
+          <button onClick={() => setStatusMsg(null)} className="text-emerald-700 font-medium hover:underline">
             Close
           </button>
         </div>
@@ -259,29 +256,29 @@ export default function StudyPage() {
       {/* Upload & Weak Topics */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 studio-card p-6 space-y-4">
-          <div className="flex items-center justify-between border-b border-stone-100 pb-3.5">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
             <div className="flex items-center space-x-2.5">
-              <UploadCloud className="h-4 w-4 text-teal-700" />
-              <h3 className="text-base font-semibold text-stone-900">Import Study Material</h3>
+              <UploadCloud className="h-4 w-4 text-violet-600" />
+              <h3 className="text-base font-semibold text-slate-900">Import Study Material</h3>
             </div>
-            <span className="text-xs text-stone-400">PDF up to 10MB or text notes</span>
+            <span className="text-xs text-slate-400">PDF up to 10MB or text notes</span>
           </div>
 
           <form onSubmit={handleFileUpload} className="space-y-4 text-sm">
             <div>
-              <label className="text-stone-700 font-medium block mb-1.5">Subject or Document Title</label>
+              <label className="text-slate-700 font-medium block mb-1.5">Subject or Document Title</label>
               <input
                 type="text"
                 placeholder="e.g. Operating Systems — Virtual Memory"
                 value={docTitle}
                 onChange={(e) => setDocTitle(e.target.value)}
-                className="w-full rounded-xl border border-[#e5e1d8] p-3 text-stone-900 focus:outline-none focus:border-teal-700"
+                className="w-full rounded-xl border border-slate-200 p-3 text-slate-900 focus:outline-none focus:border-violet-600"
               />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-stone-700 font-medium block mb-1.5">PDF File (Optional)</label>
+                <label className="text-slate-700 font-medium block mb-1.5">PDF File (Optional)</label>
                 <input
                   type="file"
                   accept="application/pdf"
@@ -290,21 +287,21 @@ export default function StudyPage() {
                       setSelectedFile(e.target.files[0]);
                     }
                   }}
-                  className="w-full text-sm text-stone-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border file:border-[#e5e1d8] file:text-xs file:font-semibold file:bg-[#faf8f4] file:text-stone-800 hover:file:bg-stone-100 transition cursor-pointer"
+                  className="w-full text-sm text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border file:border-violet-200 file:text-xs file:font-semibold file:bg-violet-50 file:text-violet-700 hover:file:bg-violet-100 transition cursor-pointer"
                 />
                 {selectedFile && (
-                  <p className="text-xs text-teal-700 mt-1.5 truncate">Selected: {selectedFile.name}</p>
+                  <p className="text-xs text-violet-700 mt-1.5 truncate">Selected: {selectedFile.name}</p>
                 )}
               </div>
 
               <div>
-                <label className="text-stone-700 font-medium block mb-1.5">Or Paste Notes</label>
+                <label className="text-slate-700 font-medium block mb-1.5">Or Paste Notes</label>
                 <textarea
                   rows={2}
                   placeholder="Paste lecture notes or key concepts..."
                   value={rawTextInput}
                   onChange={(e) => setRawTextInput(e.target.value)}
-                  className="w-full rounded-xl border border-[#e5e1d8] p-3 text-stone-900 focus:outline-none focus:border-teal-700"
+                  className="w-full rounded-xl border border-slate-200 p-3 text-slate-900 focus:outline-none focus:border-violet-600"
                 />
               </div>
             </div>
@@ -312,7 +309,7 @@ export default function StudyPage() {
             <button
               type="submit"
               disabled={uploading || (!selectedFile && !rawTextInput.trim())}
-              className="flex items-center justify-center space-x-2 w-full rounded-xl bg-stone-900 py-3 text-sm font-medium text-white hover:bg-stone-800 transition disabled:opacity-50"
+              className="flex items-center justify-center space-x-2 w-full rounded-xl bg-violet-600 py-3 text-sm font-semibold text-white hover:bg-violet-700 transition shadow-sm shadow-violet-600/20 disabled:opacity-50"
             >
               {uploading ? (
                 <>
@@ -331,12 +328,12 @@ export default function StudyPage() {
 
         {/* Weak Topics */}
         <div className="studio-card p-6 space-y-3.5">
-          <div className="flex items-center justify-between border-b border-stone-100 pb-3">
-            <div className="flex items-center space-x-2 text-sm font-semibold text-stone-900">
-              <AlertTriangle className="h-4 w-4 text-amber-600" />
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="flex items-center space-x-2 text-sm font-semibold text-slate-900">
+              <AlertTriangle className="h-4 w-4 text-amber-500" />
               <span>Topics to Review</span>
             </div>
-            <span className="text-xs text-stone-400 tabular-nums">
+            <span className="text-xs text-slate-400 tabular-nums">
               {analytics?.quizzesAttempted ?? 0} attempts
             </span>
           </div>
@@ -346,37 +343,37 @@ export default function StudyPage() {
               analytics.weakTopics.map((w, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border border-[#e5e1d8] bg-[#faf8f4] p-3 text-sm space-y-2"
+                  className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-sm space-y-2"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-medium text-stone-800">{w.topic}</span>
+                    <span className="font-medium text-slate-800">{w.topic}</span>
                     <span
-                      className={`text-xs font-mono font-medium tabular-nums ${
-                        w.failureRate > 0 ? 'text-rose-700' : 'text-emerald-700'
+                      className={`text-xs font-mono font-semibold tabular-nums ${
+                        w.failureRate > 0 ? 'text-rose-600' : 'text-emerald-600'
                       }`}
                     >
                       {w.failureRate}% miss rate
                     </span>
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-stone-200">
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
                     <div
-                      className={`h-full rounded-full ${w.failureRate > 0 ? 'bg-rose-600' : 'bg-teal-700'}`}
+                      className={`h-full rounded-full ${w.failureRate > 0 ? 'bg-rose-500' : 'bg-emerald-500'}`}
                       style={{ width: `${Math.max(8, w.failureRate)}%` }}
                     />
                   </div>
                 </div>
               ))
             ) : (
-              <p className="text-sm text-stone-400 py-4 text-center">
+              <p className="text-sm text-slate-400 py-4 text-center">
                 Answer practice quiz questions below to track weak topics.
               </p>
             )}
           </div>
 
-          <div className="pt-2.5 border-t border-stone-100">
-            <p className="text-xs text-stone-600">
+          <div className="pt-2.5 border-t border-slate-100">
+            <p className="text-xs text-slate-600">
               Recommended focus:{' '}
-              <span className="text-teal-800 font-semibold">
+              <span className="text-violet-700 font-semibold">
                 {analytics?.recommendedFocus?.join(', ') || 'Raft Consensus'}
               </span>
             </p>
@@ -386,11 +383,11 @@ export default function StudyPage() {
 
       {/* Flashcard Deck */}
       <div className="studio-card p-6 space-y-5">
-        <div className="flex items-center justify-between border-b border-stone-100 pb-3.5">
+        <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
           <div className="flex items-center space-x-2.5">
-            <Layers className="h-4 w-4 text-teal-700" />
-            <h3 className="text-base font-semibold text-stone-900">Spaced Repetition Deck</h3>
-            <span className="rounded-md bg-stone-100 px-2.5 py-0.5 text-xs text-stone-600 font-mono tabular-nums">
+            <Layers className="h-4 w-4 text-violet-600" />
+            <h3 className="text-base font-semibold text-slate-900">Spaced Repetition Deck</h3>
+            <span className="rounded-md bg-violet-50 px-2.5 py-0.5 text-xs text-violet-700 border border-violet-200 font-mono tabular-nums">
               {flashcards.length > 0 ? currentCardIdx + 1 : 0} / {flashcards.length}
             </span>
           </div>
@@ -402,7 +399,7 @@ export default function StudyPage() {
                 setCurrentCardIdx((prev) => (prev > 0 ? prev - 1 : flashcards.length - 1));
               }}
               disabled={flashcards.length === 0}
-              className="p-2 rounded-xl border border-[#e5e1d8] text-stone-600 hover:bg-stone-100 disabled:opacity-40"
+              className="p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-40"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -412,7 +409,7 @@ export default function StudyPage() {
                 setCurrentCardIdx((prev) => (prev < flashcards.length - 1 ? prev + 1 : 0));
               }}
               disabled={flashcards.length === 0}
-              className="p-2 rounded-xl border border-[#e5e1d8] text-stone-600 hover:bg-stone-100 disabled:opacity-40"
+              className="p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-40"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -420,36 +417,36 @@ export default function StudyPage() {
         </div>
 
         {loading ? (
-          <div className="flex items-center justify-center py-10 text-sm text-stone-500 gap-2">
-            <Loader2 className="h-4 w-4 animate-spin text-teal-700" /> Loading flashcards...
+          <div className="flex items-center justify-center py-10 text-sm text-slate-500 gap-2">
+            <Loader2 className="h-4 w-4 animate-spin text-violet-600" /> Loading flashcards...
           </div>
         ) : currentCard ? (
           <div className="flex flex-col items-center space-y-4">
             <div
               onClick={() => setIsFlipped(!isFlipped)}
-              className="w-full max-w-2xl min-h-[14rem] cursor-pointer rounded-2xl border border-[#e5e1d8] bg-[#faf8f4] p-7 transition hover:border-teal-700/60 flex flex-col justify-between select-none"
+              className="w-full max-w-2xl min-h-[14rem] cursor-pointer rounded-2xl border border-violet-200 bg-gradient-to-br from-white to-violet-50/40 p-7 transition hover:border-violet-400 hover:shadow-md flex flex-col justify-between select-none"
             >
               <div className="flex justify-between items-center text-xs">
                 <div className="flex items-center gap-2">
-                  <span className="rounded-md bg-white px-2.5 py-0.5 font-mono font-medium text-stone-700 border border-[#e5e1d8]">
+                  <span className="rounded-md bg-violet-100/70 px-2.5 py-0.5 font-mono font-medium text-violet-800 border border-violet-200">
                     {currentCard.topic}
                   </span>
-                  <span className="text-stone-400 font-mono">
+                  <span className="text-slate-400 font-mono">
                     {currentCard.difficulty || 'medium'} · {currentCard.interval_days}d interval
                   </span>
                 </div>
-                <span className="text-stone-400 uppercase font-mono">
+                <span className="text-slate-400 uppercase font-mono">
                   {isFlipped ? 'Answer' : 'Prompt'}
                 </span>
               </div>
 
               <div className="py-6 text-center">
-                <p className="text-lg md:text-xl font-medium text-stone-900 leading-relaxed">
+                <p className="text-lg md:text-xl font-medium text-slate-900 leading-relaxed">
                   {isFlipped ? currentCard.answer : currentCard.question}
                 </p>
               </div>
 
-              <div className="text-center text-xs text-stone-400 flex items-center justify-center gap-1.5">
+              <div className="text-center text-xs text-slate-400 flex items-center justify-center gap-1.5">
                 <RotateCw className="h-3.5 w-3.5" /> {isFlipped ? 'Rate recall below or click to flip back' : 'Click card to reveal answer'}
               </div>
             </div>
@@ -473,14 +470,14 @@ export default function StudyPage() {
                 <button
                   disabled={reviewingCard}
                   onClick={() => handleCardReview('good')}
-                  className="rounded-xl bg-stone-100 border border-stone-300 px-4 py-2 text-sm font-medium text-stone-800 hover:bg-stone-200 disabled:opacity-50"
+                  className="rounded-xl bg-blue-50 border border-blue-200 px-4 py-2 text-sm font-medium text-blue-800 hover:bg-blue-100 disabled:opacity-50"
                 >
                   Good (3d)
                 </button>
                 <button
                   disabled={reviewingCard}
                   onClick={() => handleCardReview('easy')}
-                  className="rounded-xl bg-teal-50 border border-teal-200 px-4 py-2 text-sm font-medium text-teal-800 hover:bg-teal-100 disabled:opacity-50"
+                  className="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-2 text-sm font-medium text-emerald-800 hover:bg-emerald-100 disabled:opacity-50"
                 >
                   Easy (5d)
                 </button>
@@ -488,19 +485,19 @@ export default function StudyPage() {
             )}
           </div>
         ) : (
-          <p className="text-sm text-stone-400 text-center py-8">No flashcards yet. Import notes above to create a deck.</p>
+          <p className="text-sm text-slate-400 text-center py-8">No flashcards yet. Import notes above to create a deck.</p>
         )}
       </div>
 
       {/* Active Recall Quiz & Study Schedule */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="studio-card p-6 space-y-4">
-          <div className="flex items-center justify-between border-b border-stone-100 pb-3.5">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
             <div className="flex items-center space-x-2.5">
-              <Award className="h-4 w-4 text-teal-700" />
-              <h3 className="text-base font-semibold text-stone-900">Active Recall Quiz</h3>
+              <Award className="h-4 w-4 text-violet-600" />
+              <h3 className="text-base font-semibold text-slate-900">Active Recall Quiz</h3>
               {mcqs.length > 0 && (
-                <span className="rounded-md bg-stone-100 px-2.5 py-0.5 text-xs text-stone-600 font-mono tabular-nums">
+                <span className="rounded-md bg-violet-50 px-2.5 py-0.5 text-xs text-violet-700 border border-violet-200 font-mono tabular-nums">
                   Q{currentQuizIdx + 1} / {mcqs.length}
                 </span>
               )}
@@ -510,14 +507,14 @@ export default function StudyPage() {
               <button
                 onClick={handlePrevQuestion}
                 disabled={mcqs.length <= 1}
-                className="p-1.5 rounded-lg border border-[#e5e1d8] text-stone-600 hover:bg-stone-100 disabled:opacity-40"
+                className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-40"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
               <button
                 onClick={handleNextQuestion}
                 disabled={mcqs.length <= 1}
-                className="p-1.5 rounded-lg border border-[#e5e1d8] text-stone-600 hover:bg-stone-100 disabled:opacity-40"
+                className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-40"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -525,10 +522,10 @@ export default function StudyPage() {
           </div>
 
           {currentQuiz ? (
-            <div className="rounded-xl border border-[#e5e1d8] bg-[#faf8f4] p-5 space-y-4 text-sm">
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5 space-y-4 text-sm">
               <div className="flex justify-between items-start gap-2">
-                <p className="font-semibold text-stone-900 leading-snug">{currentQuiz.question}</p>
-                <span className="rounded-md bg-white px-2.5 py-0.5 text-xs text-stone-600 font-mono border border-[#e5e1d8] shrink-0">
+                <p className="font-semibold text-slate-900 leading-snug">{currentQuiz.question}</p>
+                <span className="rounded-md bg-white px-2.5 py-0.5 text-xs text-violet-700 font-mono border border-violet-200 shrink-0">
                   {currentQuiz.topic}
                 </span>
               </div>
@@ -550,8 +547,8 @@ export default function StudyPage() {
                           : isAnsweredWrong
                           ? 'border-rose-400 bg-rose-50 text-rose-950 font-medium'
                           : isSelected
-                          ? 'border-teal-700 bg-teal-50/70 text-teal-950 font-medium'
-                          : 'border-[#e5e1d8] bg-white text-stone-700 hover:border-stone-300'
+                          ? 'border-violet-600 bg-violet-50 text-violet-950 font-medium'
+                          : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
                       }`}
                     >
                       {String.fromCharCode(65 + oIdx)}. {opt}
@@ -565,7 +562,7 @@ export default function StudyPage() {
                   type="button"
                   onClick={handleQuizSubmit}
                   disabled={submittingQuiz || selectedOptionIdx === null}
-                  className="rounded-xl bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-800 disabled:opacity-50"
+                  className="rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700 disabled:opacity-50"
                 >
                   {submittingQuiz ? 'Checking...' : 'Check Answer'}
                 </button>
@@ -574,7 +571,7 @@ export default function StudyPage() {
                   <button
                     type="button"
                     onClick={handleNextQuestion}
-                    className="text-sm font-medium text-teal-700 hover:underline"
+                    className="text-sm font-medium text-violet-700 hover:underline"
                   >
                     Next Question →
                   </button>
@@ -598,23 +595,23 @@ export default function StudyPage() {
               )}
             </div>
           ) : (
-            <p className="text-sm text-stone-400 text-center py-8">No quiz questions available yet.</p>
+            <p className="text-sm text-slate-400 text-center py-8">No quiz questions available yet.</p>
           )}
         </div>
 
         {/* Study Schedule */}
         <div className="studio-card p-6 space-y-4">
-          <div className="flex items-center justify-between border-b border-stone-100 pb-3.5">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
             <div className="flex items-center space-x-2.5">
-              <Calendar className="h-4 w-4 text-teal-700" />
-              <h3 className="text-base font-semibold text-stone-900">Adaptive Study Schedule</h3>
+              <Calendar className="h-4 w-4 text-blue-600" />
+              <h3 className="text-base font-semibold text-slate-900">Adaptive Study Schedule</h3>
             </div>
             <button
               onClick={handleRefreshSchedule}
               disabled={refreshingSchedule}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#e5e1d8] bg-white px-3 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
             >
-              <RefreshCw className={`h-3.5 w-3.5 ${refreshingSchedule ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`h-3.5 w-3.5 text-blue-600 ${refreshingSchedule ? 'animate-spin' : ''}`} />
               <span>Refresh</span>
             </button>
           </div>
@@ -624,20 +621,20 @@ export default function StudyPage() {
               schedule.map((item, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border border-[#e5e1d8] bg-[#faf8f4] p-3.5 text-sm space-y-1"
+                  className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-sm space-y-1"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-stone-900">{item.day}</span>
-                    <span className="text-xs text-stone-500 font-mono tabular-nums">
+                    <span className="font-semibold text-slate-900">{item.day}</span>
+                    <span className="text-xs text-blue-700 font-mono tabular-nums font-medium">
                       {item.duration_minutes} mins
                     </span>
                   </div>
-                  <p className="text-stone-800 font-medium">{item.focus_topic}</p>
-                  <p className="text-xs text-stone-500">Drill: {item.active_recall_drill}</p>
+                  <p className="text-slate-800 font-medium">{item.focus_topic}</p>
+                  <p className="text-xs text-slate-500">Drill: {item.active_recall_drill}</p>
                 </div>
               ))
             ) : (
-              <p className="text-sm text-stone-400 text-center py-8">No schedule generated yet.</p>
+              <p className="text-sm text-slate-400 text-center py-8">No schedule generated yet.</p>
             )}
           </div>
         </div>
@@ -646,35 +643,35 @@ export default function StudyPage() {
       {/* Imported Study Materials & Summaries */}
       {materials.length > 0 && (
         <div className="studio-card p-6 space-y-4">
-          <div className="flex items-center justify-between border-b border-stone-100 pb-3.5">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
             <div className="flex items-center space-x-2.5">
-              <FileText className="h-4 w-4 text-teal-700" />
-              <h3 className="text-base font-semibold text-stone-900">Imported Materials & Summaries</h3>
+              <FileText className="h-4 w-4 text-violet-600" />
+              <h3 className="text-base font-semibold text-slate-900">Imported Materials & Summaries</h3>
             </div>
-            <span className="text-xs text-stone-400 tabular-nums">{materials.length} saved</span>
+            <span className="text-xs text-slate-400 tabular-nums">{materials.length} saved</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {materials.map((mat) => (
               <div
                 key={mat.id}
-                className="rounded-xl border border-[#e5e1d8] bg-[#faf8f4] p-4 text-sm space-y-2.5"
+                className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-sm space-y-2.5"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <h4 className="font-semibold text-stone-900">{mat.title}</h4>
-                  <span className="rounded-md bg-white px-2.5 py-0.5 text-xs font-mono text-stone-600 border border-[#e5e1d8] shrink-0">
+                  <h4 className="font-semibold text-slate-900">{mat.title}</h4>
+                  <span className="rounded-md bg-violet-50 px-2.5 py-0.5 text-xs font-mono text-violet-700 border border-violet-200 shrink-0">
                     {mat.topic}
                   </span>
                 </div>
                 {mat.summary && (
-                  <p className="text-xs text-stone-600 leading-relaxed">{mat.summary}</p>
+                  <p className="text-xs text-slate-600 leading-relaxed">{mat.summary}</p>
                 )}
                 {mat.key_concepts && mat.key_concepts.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {mat.key_concepts.map((c, idx) => (
                       <span
                         key={idx}
-                        className="rounded-md bg-white px-2.5 py-0.5 text-xs text-stone-700 border border-[#e5e1d8]"
+                        className="rounded-md bg-white px-2.5 py-0.5 text-xs text-slate-700 border border-slate-200"
                       >
                         {c}
                       </span>

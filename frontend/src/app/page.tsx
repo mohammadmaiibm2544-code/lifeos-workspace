@@ -116,15 +116,15 @@ export default function IntelligenceDashboard() {
   const getModuleBadgeColor = (module: string) => {
     switch (module) {
       case 'finance':
-        return 'bg-emerald-50 text-emerald-800 border-emerald-200/80';
+        return 'bg-emerald-50 text-emerald-700 border-emerald-200';
       case 'study':
-        return 'bg-stone-100 text-stone-700 border-stone-200';
+        return 'bg-violet-50 text-violet-700 border-violet-200';
       case 'projects':
-        return 'bg-amber-50 text-amber-800 border-amber-200/80';
+        return 'bg-amber-50 text-amber-700 border-amber-200';
       case 'productivity':
-        return 'bg-teal-50 text-teal-800 border-teal-200/80';
+        return 'bg-cyan-50 text-cyan-700 border-cyan-200';
       default:
-        return 'bg-stone-100 text-stone-700 border-stone-200';
+        return 'bg-blue-50 text-blue-700 border-blue-200';
     }
   };
 
@@ -136,20 +136,20 @@ export default function IntelligenceDashboard() {
   return (
     <div className="space-y-7">
       {/* Header Row */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[#e5e1d8]">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+          <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
             {new Date().toLocaleDateString('en-US', {
               weekday: 'long',
               month: 'long',
               day: 'numeric',
             })}
           </p>
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-stone-900 mt-1">
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 mt-1">
             {getGreeting()}, {firstName}
           </h1>
-          <p className="text-sm text-stone-500 mt-1.5">
-            Daily overview across your finances, study schedule, projects, and calendar.
+          <p className="text-sm text-slate-500 mt-1.5">
+            Your Meridian daily briefing across finances, study schedule, projects, and calendar.
           </p>
         </div>
 
@@ -157,15 +157,15 @@ export default function IntelligenceDashboard() {
           <button
             onClick={handleRefreshInsight}
             disabled={refreshing}
-            className="flex items-center space-x-2 rounded-xl border border-[#e5e1d8] bg-white px-4 py-2.5 text-sm font-medium text-stone-700 hover:bg-stone-50 transition disabled:opacity-50 shadow-[0_1px_2px_rgba(28,25,23,0.03)]"
+            className="flex items-center space-x-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition disabled:opacity-50 shadow-xs"
           >
-            <RefreshCw className={`h-4 w-4 text-stone-500 ${refreshing ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`h-4 w-4 text-blue-600 ${refreshing ? 'animate-spin' : ''}`} />
             <span>{refreshing ? 'Updating...' : 'Refresh Briefing'}</span>
           </button>
 
           <Link
             href="/assistant"
-            className="flex items-center space-x-2 rounded-xl bg-stone-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-stone-800 transition shadow-[0_1px_2px_rgba(28,25,23,0.1)]"
+            className="flex items-center space-x-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 transition shadow-sm shadow-blue-600/20"
           >
             <MessageSquare className="h-4 w-4" />
             <span>Ask Assistant</span>
@@ -177,19 +177,19 @@ export default function IntelligenceDashboard() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Link
           href="/productivity"
-          className="studio-card studio-card-hover p-5 flex flex-col justify-between group"
+          className="studio-card studio-card-hover p-5 flex flex-col justify-between border-t-4 border-t-cyan-500"
         >
           <div className="flex items-center justify-between mb-4">
-            <span className="text-sm font-medium text-stone-500">Deep Focus</span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+            <span className="text-sm font-medium text-slate-500">Deep Focus</span>
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-50 text-cyan-600">
               <Clock className="h-4 w-4" />
             </div>
           </div>
           <div>
-            <div className="text-3xl font-bold text-stone-900 tabular-nums tracking-tight">
+            <div className="text-3xl font-bold text-slate-900 tabular-nums tracking-tight">
               {data.crossModuleStats?.weeklyFocusHours ?? 2.5}h
             </div>
-            <p className="text-xs text-teal-700 font-medium mt-1.5 flex items-center gap-1">
+            <p className="text-xs text-cyan-700 font-semibold mt-1.5 flex items-center gap-1">
               <TrendingUp className="h-3.5 w-3.5" /> Logged this week
             </p>
           </div>
@@ -197,101 +197,99 @@ export default function IntelligenceDashboard() {
 
         <Link
           href="/finance"
-          className="studio-card studio-card-hover p-5 flex flex-col justify-between group"
+          className="studio-card studio-card-hover p-5 flex flex-col justify-between border-t-4 border-t-emerald-500"
         >
           <div className="flex items-center justify-between mb-4">
-            <span className="text-sm font-medium text-stone-500">Budget Runway</span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+            <span className="text-sm font-medium text-slate-500">Budget Runway</span>
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
               <Wallet className="h-4 w-4" />
             </div>
           </div>
           <div>
-            <div className="text-3xl font-bold text-stone-900 tabular-nums tracking-tight">
+            <div className="text-3xl font-bold text-slate-900 tabular-nums tracking-tight">
               {data.crossModuleStats?.budgetRemainingPercentage ?? 62}%
             </div>
-            <p className="text-xs text-stone-500 mt-1.5 tabular-nums">₹2,000 remaining</p>
+            <p className="text-xs text-emerald-700 font-medium mt-1.5 tabular-nums">₹2,000 remaining</p>
           </div>
         </Link>
 
         <Link
           href="/study"
-          className="studio-card studio-card-hover p-5 flex flex-col justify-between group"
+          className="studio-card studio-card-hover p-5 flex flex-col justify-between border-t-4 border-t-violet-500"
         >
           <div className="flex items-center justify-between mb-4">
-            <span className="text-sm font-medium text-stone-500">Exam Readiness</span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-stone-100 text-stone-700">
+            <span className="text-sm font-medium text-slate-500">Exam Readiness</span>
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
               <BookOpen className="h-4 w-4" />
             </div>
           </div>
           <div>
-            <div className="text-3xl font-bold text-stone-900 tabular-nums tracking-tight">
+            <div className="text-3xl font-bold text-slate-900 tabular-nums tracking-tight">
               {data.crossModuleStats?.examReadinessPercentage ?? 84}%
             </div>
-            <p className="text-xs text-amber-700 font-medium mt-1.5">Exam scheduled Friday</p>
+            <p className="text-xs text-violet-700 font-semibold mt-1.5">Exam scheduled Friday</p>
           </div>
         </Link>
 
         <Link
           href="/productivity"
-          className="studio-card studio-card-hover p-5 flex flex-col justify-between group"
+          className="studio-card studio-card-hover p-5 flex flex-col justify-between border-t-4 border-t-amber-500"
         >
           <div className="flex items-center justify-between mb-4">
-            <span className="text-sm font-medium text-stone-500">Habit Streaks</span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+            <span className="text-sm font-medium text-slate-500">Habit Streaks</span>
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
               <Flame className="h-4 w-4" />
             </div>
           </div>
           <div>
-            <div className="text-3xl font-bold text-stone-900 tabular-nums tracking-tight">
+            <div className="text-3xl font-bold text-slate-900 tabular-nums tracking-tight">
               {data.crossModuleStats?.activeHabitStreakAvg ?? 6} days
             </div>
-            <p className="text-xs text-stone-500 mt-1.5">4 active habits</p>
+            <p className="text-xs text-amber-700 font-medium mt-1.5">4 active habits</p>
           </div>
         </Link>
       </div>
 
       {/* Briefing & Score Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left 2 Cols: Daily Summary & Actions */}
         <div className="lg:col-span-2 studio-card p-6 space-y-5">
-          <div className="flex items-center justify-between border-b border-stone-100 pb-4">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-4">
             <div>
-              <h2 className="text-base font-semibold text-stone-900">Daily Summary</h2>
-              <p className="text-xs text-stone-500 mt-0.5">
+              <h2 className="text-base font-semibold text-slate-900">Daily Summary</h2>
+              <p className="text-xs text-slate-500 mt-0.5">
                 Cross-checked across Finance, Study, and Calendar
               </p>
             </div>
-            <span className="inline-flex items-center gap-1 rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-medium text-teal-800 border border-teal-200/80">
+            <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 border border-emerald-200">
               <Check className="h-3.5 w-3.5" /> Synced
             </span>
           </div>
 
-          <div className="border-l-4 border-teal-700 bg-[#faf8f4] pl-4 pr-4 py-3.5 rounded-r-xl text-[15px] text-stone-700 leading-relaxed">
+          <div className="border-l-4 border-blue-600 bg-blue-50/40 pl-4 pr-4 py-3.5 rounded-r-xl text-[15px] text-slate-700 leading-relaxed">
             {data.todayBriefing}
           </div>
 
-          {/* Priority Actions */}
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-stone-400 mb-3">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
               Recommended Actions Today
             </p>
-            <div className="divide-y divide-stone-100 border border-[#e5e1d8] rounded-xl overflow-hidden bg-white">
+            <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden bg-white">
               {data.proactiveActionItems?.map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between px-4 py-3 text-sm hover:bg-[#faf8f4] transition-colors"
+                  className="flex items-center justify-between px-4 py-3 text-sm hover:bg-slate-50 transition-colors"
                 >
                   <div className="flex items-center space-x-3">
                     <span
                       className={`h-2.5 w-2.5 rounded-full shrink-0 ${
                         item.priority === 'P1'
-                          ? 'bg-rose-600'
+                          ? 'bg-rose-500'
                           : item.priority === 'P2'
-                          ? 'bg-amber-600'
-                          : 'bg-teal-700'
+                          ? 'bg-amber-500'
+                          : 'bg-blue-600'
                       }`}
                     />
-                    <span className="font-medium text-stone-800">{item.title}</span>
+                    <span className="font-medium text-slate-800">{item.title}</span>
                   </div>
                   <span
                     className={`rounded-md px-2.5 py-0.5 text-xs font-mono border shrink-0 ml-3 ${getModuleBadgeColor(
@@ -306,30 +304,22 @@ export default function IntelligenceDashboard() {
           </div>
         </div>
 
-        {/* Right Column: Score & Alerts */}
         <div className="space-y-6">
           <div className="studio-card p-6 flex flex-col items-center text-center">
-            <div className="flex items-center space-x-2 text-sm font-semibold text-stone-800 mb-4 self-start">
-              <Activity className="h-4 w-4 text-teal-700" />
+            <div className="flex items-center space-x-2 text-sm font-semibold text-slate-800 mb-4 self-start">
+              <Activity className="h-4 w-4 text-blue-600" />
               <span>Consistency Index</span>
             </div>
 
             <div className="relative h-32 w-32 flex items-center justify-center my-1">
               <svg className="h-32 w-32 -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#e2e8f0" strokeWidth="7" />
                 <circle
                   cx="50"
                   cy="50"
                   r="42"
                   fill="none"
-                  stroke="#ebe7de"
-                  strokeWidth="7"
-                />
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="42"
-                  fill="none"
-                  stroke="#0f766e"
+                  stroke="#2563eb"
                   strokeWidth="7"
                   strokeLinecap="round"
                   strokeDasharray={circumference}
@@ -337,21 +327,21 @@ export default function IntelligenceDashboard() {
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-3xl font-bold text-stone-900 tabular-nums">
+                <span className="text-3xl font-bold text-slate-900 tabular-nums">
                   {data.healthScore}
                 </span>
-                <span className="text-xs text-stone-400">out of 100</span>
+                <span className="text-xs text-slate-400">out of 100</span>
               </div>
             </div>
 
-            <p className="text-sm text-stone-500 mt-3 leading-relaxed">
+            <p className="text-sm text-slate-500 mt-3 leading-relaxed">
               Combined pace across budget, study, and daily habits.
             </p>
           </div>
 
           <div className="studio-card p-6 space-y-3.5">
-            <div className="flex items-center space-x-2 text-sm font-semibold text-stone-800">
-              <AlertTriangle className="h-4 w-4 text-amber-600" />
+            <div className="flex items-center space-x-2 text-sm font-semibold text-slate-800">
+              <AlertTriangle className="h-4 w-4 text-amber-500" />
               <span>Needs Attention</span>
             </div>
 
@@ -359,23 +349,23 @@ export default function IntelligenceDashboard() {
               {data.riskAlerts?.map((risk, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border border-[#e5e1d8] bg-[#faf8f4] p-3.5 text-sm space-y-1.5"
+                  className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-sm space-y-1.5"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <span className="font-medium text-stone-800 leading-snug">{risk.issue}</span>
+                    <span className="font-medium text-slate-800 leading-snug">{risk.issue}</span>
                     <span
                       className={`text-xs font-mono uppercase rounded-md px-2 py-0.5 shrink-0 font-medium ${
                         risk.severity === 'high'
                           ? 'bg-rose-50 text-rose-700 border border-rose-200'
                           : risk.severity === 'medium'
-                          ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                          : 'bg-stone-100 text-stone-600 border border-stone-200'
+                          ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                          : 'bg-blue-50 text-blue-700 border border-blue-200'
                       }`}
                     >
                       {risk.severity}
                     </span>
                   </div>
-                  <p className="text-xs text-stone-500">Suggested: {risk.remedy}</p>
+                  <p className="text-xs text-slate-500">Suggested: {risk.remedy}</p>
                 </div>
               ))}
             </div>
@@ -385,28 +375,25 @@ export default function IntelligenceDashboard() {
 
       {/* Activity Feed */}
       <div className="studio-card p-6 space-y-4">
-        <div className="flex items-center justify-between border-b border-stone-100 pb-3.5">
+        <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
           <div className="flex items-center space-x-2.5">
-            <h3 className="text-base font-semibold text-stone-900">Recent Activity</h3>
-            <span className="rounded-md bg-stone-100 px-2 py-0.5 text-xs text-stone-500 font-mono">
+            <h3 className="text-base font-semibold text-slate-900">Recent Activity</h3>
+            <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs text-slate-500 font-mono">
               events
             </span>
           </div>
           <Link
             href="/assistant"
-            className="text-sm font-medium text-teal-700 hover:underline flex items-center gap-1"
+            className="text-sm font-medium text-blue-600 hover:underline flex items-center gap-1"
           >
             Query history <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        <div className="divide-y divide-stone-100 max-h-80 overflow-y-auto">
+        <div className="divide-y divide-slate-100 max-h-80 overflow-y-auto">
           {data.recentEvents && data.recentEvents.length > 0 ? (
             data.recentEvents.map((ev: EventItem) => (
-              <div
-                key={ev.id}
-                className="flex items-start justify-between py-3 text-sm"
-              >
+              <div key={ev.id} className="flex items-start justify-between py-3 text-sm">
                 <div className="flex items-start space-x-3">
                   <span
                     className={`mt-0.5 rounded-md px-2.5 py-0.5 text-xs font-mono uppercase border ${getModuleBadgeColor(
@@ -416,18 +403,18 @@ export default function IntelligenceDashboard() {
                     {ev.module}
                   </span>
                   <div>
-                    <p className="font-medium text-stone-800">{ev.description}</p>
-                    <p className="text-xs text-stone-400 font-mono mt-0.5">{ev.type}</p>
+                    <p className="font-medium text-slate-800">{ev.description}</p>
+                    <p className="text-xs text-slate-400 font-mono mt-0.5">{ev.type}</p>
                   </div>
                 </div>
 
-                <span className="text-xs text-stone-400 whitespace-nowrap ml-4 tabular-nums">
+                <span className="text-xs text-slate-400 whitespace-nowrap ml-4 tabular-nums">
                   {new Date(ev.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </span>
               </div>
             ))
           ) : (
-            <p className="text-sm text-stone-400 text-center py-6">No recent activity yet.</p>
+            <p className="text-sm text-slate-400 text-center py-6">No recent activity yet.</p>
           )}
         </div>
       </div>
