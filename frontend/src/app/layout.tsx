@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import '@/styles/globals.css';
 import { AuthProvider, useAuth } from '@/lib/authContext';
+import { ThemeProvider } from '@/lib/themeContext';
 import { Sidebar } from '@/components/Sidebar';
 import { Navbar } from '@/components/Navbar';
 import { CommandPalette } from '@/components/CommandPalette';
@@ -28,7 +29,7 @@ function AppShell({
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#f4f7fb] text-sm font-medium text-slate-500">
+      <div className="min-h-screen flex items-center justify-center text-sm font-medium text-slate-500">
         Loading Meridian...
       </div>
     );
@@ -36,7 +37,7 @@ function AppShell({
 
   if (!user && !isAuthRoute) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#f4f7fb] text-sm font-medium text-slate-500">
+      <div className="min-h-screen flex items-center justify-center text-sm font-medium text-slate-500">
         Redirecting to sign in...
       </div>
     );
@@ -76,7 +77,7 @@ export default function RootLayout({
   }, []);
 
   return (
-    <html lang="en">
+    <html lang="en" data-theme="ocean">
       <head>
         <title>Meridian — Personal Workspace</title>
         <meta
@@ -90,17 +91,19 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#f4f7fb] text-slate-900 min-h-screen antialiased selection:bg-blue-600 selection:text-white">
-        <AuthProvider>
-          <AppShell onOpenCommandPalette={() => setCommandPaletteOpen(true)}>
-            {children}
-          </AppShell>
+      <body className="text-slate-900 min-h-screen antialiased selection:bg-blue-600 selection:text-white">
+        <ThemeProvider>
+          <AuthProvider>
+            <AppShell onOpenCommandPalette={() => setCommandPaletteOpen(true)}>
+              {children}
+            </AppShell>
 
-          <CommandPalette
-            isOpen={commandPaletteOpen}
-            onClose={() => setCommandPaletteOpen(false)}
-          />
-        </AuthProvider>
+            <CommandPalette
+              isOpen={commandPaletteOpen}
+              onClose={() => setCommandPaletteOpen(false)}
+            />
+          </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

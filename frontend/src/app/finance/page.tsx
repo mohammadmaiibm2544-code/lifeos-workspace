@@ -10,7 +10,18 @@ import {
   AlertTriangle,
   ArrowUpRight,
   ArrowDownRight,
+  Download,
+  BarChart3,
 } from 'lucide-react';
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  CartesianGrid,
+} from 'recharts';
 import {
   getFinanceOverview,
   getExpenses,
@@ -34,8 +45,10 @@ import {
   SpendingForecast,
   AnomalyAlert,
 } from '@/lib/types';
+import { useTheme } from '@/lib/themeContext';
 
 export default function FinancePage() {
+  const { activeTheme } = useTheme();
   const [overview, setOverview] = useState<FinanceOverview | null>(null);
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [income, setIncome] = useState<Income[]>([]);
@@ -174,6 +187,32 @@ export default function FinancePage() {
     }
   };
 
+  const handleExportCSV = () => {
+    const header = ['Date', 'Category', 'Description', 'Payment Method', 'Amount (INR)'];
+    const rows = expenses.map((e) => [
+      e.date,
+      e.category,
+      `"${(e.description || '').replace(/"/g, '""')}"`,
+      e.payment_method,
+      String(e.amount),
+    ]);
+    const csv = [header.join(','), ...rows.map((r) => r.join(','))].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `meridian-expenses-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const chartData =
+    overview?.budgetUtilization?.map((b) => ({
+      category: b.category,
+      Spent: b.spent,
+      Limit: b.limit,
+    })) || [];
+
   return (
     <div className="space-y-7">
       {/* Header */}
@@ -183,7 +222,7 @@ export default function FinancePage() {
             Finance & Budgets
           </h1>
           <p className="text-sm text-slate-500 mt-1.5">
-            Cashflow tracking, monthly spend projections, and outlier detection.
+            Cashflow tracking, monthly spend projections, charts, and CSV export.
           </p>
         </div>
 
@@ -208,6 +247,14 @@ export default function FinancePage() {
           >
             <Plus className="h-4 w-4 text-blue-600" />
             <span>Set Budget</span>
+          </button>
+          <button
+            onClick={handleExportCSV}
+            disabled={expenses.length === 0}
+            className="flex items-center space-x-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition disabled:opacity-40"
+          >
+            <Download className="h-4 w-4 text-slate-600" />
+            <span>Export CSV</span>
           </button>
         </div>
       </div>
@@ -286,51 +333,88 @@ export default function FinancePage() {
         </div>
       </div>
 
-      {/* Spending Forecast */}
-      {forecast && (
-        <div className="studio-card p-6 space-y-5">
+      {/* Spending vs Budget Chart + Forecast */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="studio-card p-6 space-y-4">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
-            <div className="flex items-center space-x-2.5">
-              <TrendingUp className="h-4 w-4 text-emerald-600" />
-              <h3 className="text-base font-semibold text-slate-900">Monthly Spend Projection</h3>
+            <div className="flex items-center space-x-2">
+              <BarChart3 className="h-4 w-4 text-emerald-600" />
+              <h3 className="text-base font-semibold text-slate-900">Spending vs. Budget Limit</h3>
             </div>
-            <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-semibold uppercase text-emerald-700 border border-emerald-200">
-              {forecast.riskStatus} runway
-            </span>
+            <span className="text-xs text-slate-400">By category (₹)</span>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-              <p className="text-xs text-slate-500 font-medium">Daily Burn Rate</p>
-              <p className="text-xl font-bold text-slate-900 mt-1 tabular-nums">
-                ₹{forecast.dailyBurnRate}/day
-              </p>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-              <p className="text-xs text-slate-500 font-medium">Projected Month-End</p>
-              <p className="text-xl font-bold text-amber-600 mt-1 tabular-nums">
-                ₹{forecast.projectedMonthEndSpend.toLocaleString()}
-              </p>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-              <p className="text-xs text-slate-500 font-medium">Budget Limit</p>
-              <p className="text-xl font-bold text-slate-900 mt-1 tabular-nums">
-                ₹{forecast.budgetLimit.toLocaleString()}
-              </p>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-              <p className="text-xs text-slate-500 font-medium">Safe Daily Pace</p>
-              <p className="text-xl font-bold text-emerald-600 mt-1 tabular-nums">
-                ₹{forecast.runwayDailyBudgetRemaining}/day
-              </p>
-            </div>
+          <div className="h-60 w-full">
+            {chartData.length > 0 ? (
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={chartData} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+                  <XAxis dataKey="category" tick={{ fontSize: 12, fill: '#64748b' }} axisLine={false} tickLine={false} />
+                  <YAxis tick={{ fontSize: 12, fill: '#64748b' }} axisLine={false} tickLine={false} />
+                  <Tooltip
+                    contentStyle={{
+                      borderRadius: '12px',
+                      border: '1px solid #e2e8f0',
+                      fontSize: '12px',
+                    }}
+                  />
+                  <Bar dataKey="Spent" fill={activeTheme.swatchPrimary} radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="Limit" fill="#cbd5e1" radius={[6, 6, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="h-full flex items-center justify-center text-sm text-slate-400">
+                Add budgets to visualize spending vs limits.
+              </div>
+            )}
           </div>
-
-          <p className="text-sm text-slate-600 leading-relaxed border-l-4 border-emerald-600 pl-4 py-1 bg-emerald-50/30 rounded-r-lg">
-            Keeping daily discretionary spend below <strong className="text-slate-900">₹{forecast.runwayDailyBudgetRemaining}</strong> keeps you within your monthly ceiling.
-          </p>
         </div>
-      )}
+
+        {forecast && (
+          <div className="studio-card p-6 space-y-5 flex flex-col justify-between">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
+              <div className="flex items-center space-x-2.5">
+                <TrendingUp className="h-4 w-4 text-emerald-600" />
+                <h3 className="text-base font-semibold text-slate-900">Monthly Spend Projection</h3>
+              </div>
+              <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-semibold uppercase text-emerald-700 border border-emerald-200">
+                {forecast.riskStatus} runway
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3.5">
+              <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                <p className="text-xs text-slate-500 font-medium">Daily Burn Rate</p>
+                <p className="text-xl font-bold text-slate-900 mt-1 tabular-nums">
+                  ₹{forecast.dailyBurnRate}/day
+                </p>
+              </div>
+              <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                <p className="text-xs text-slate-500 font-medium">Projected Month-End</p>
+                <p className="text-xl font-bold text-amber-600 mt-1 tabular-nums">
+                  ₹{forecast.projectedMonthEndSpend.toLocaleString()}
+                </p>
+              </div>
+              <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                <p className="text-xs text-slate-500 font-medium">Budget Limit</p>
+                <p className="text-xl font-bold text-slate-900 mt-1 tabular-nums">
+                  ₹{forecast.budgetLimit.toLocaleString()}
+                </p>
+              </div>
+              <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                <p className="text-xs text-slate-500 font-medium">Safe Daily Pace</p>
+                <p className="text-xl font-bold text-emerald-600 mt-1 tabular-nums">
+                  ₹{forecast.runwayDailyBudgetRemaining}/day
+                </p>
+              </div>
+            </div>
+
+            <p className="text-sm text-slate-600 leading-relaxed border-l-4 border-emerald-600 pl-4 py-1.5 bg-emerald-50/30 rounded-r-lg">
+              Keeping daily discretionary spend below <strong className="text-slate-900">₹{forecast.runwayDailyBudgetRemaining}</strong> keeps you within your monthly ceiling.
+            </p>
+          </div>
+        )}
+      </div>
 
       {/* Transactions & Budgets */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -549,7 +633,7 @@ export default function FinancePage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-blue-600 text-white font-medium hover:bg-blue-700"
+                  className="px-4 py-2 rounded-xl theme-btn-primary font-medium"
                 >
                   Save Income
                 </button>
@@ -596,7 +680,7 @@ export default function FinancePage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-blue-600 text-white font-medium hover:bg-blue-700"
+                  className="px-4 py-2 rounded-xl theme-btn-primary font-medium"
                 >
                   Save
                 </button>
@@ -647,7 +731,7 @@ export default function FinancePage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-blue-600 text-white font-medium hover:bg-blue-700"
+                  className="px-4 py-2 rounded-xl theme-btn-primary font-medium"
                 >
                   Save Budget
                 </button>

@@ -8,8 +8,10 @@ import {
   CheckCircle2,
   ExternalLink,
   AlertCircle,
+  Palette,
 } from 'lucide-react';
 import { getHealthStatus } from '@/lib/api';
+import { useTheme, MERIDIAN_THEMES } from '@/lib/themeContext';
 
 interface IntegrationStatus {
   gemini: boolean;
@@ -20,6 +22,7 @@ interface IntegrationStatus {
 }
 
 export default function SettingsPage() {
+  const { theme, setTheme } = useTheme();
   const [provider, setProvider] = useState<'gemini' | 'groq'>('gemini');
   const [geminiKey, setGeminiKey] = useState('');
   const [groqKey, setGroqKey] = useState('');
@@ -84,11 +87,58 @@ export default function SettingsPage() {
       {/* Header */}
       <div className="pb-4 border-b border-slate-200">
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900">
-          Settings & Integrations
+          Settings & Appearance
         </h1>
         <p className="text-sm text-slate-500 mt-1.5">
-          Configure model providers, database connections, and review Meridian API readiness.
+          Customize your Meridian colour theme, model providers, and backend integrations.
         </p>
+      </div>
+
+      {/* Appearance & Colour Theme Picker */}
+      <div className="studio-card p-6 space-y-4">
+        <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
+          <div className="flex items-center space-x-2">
+            <Palette className="h-4 w-4 text-slate-700" />
+            <h3 className="text-base font-semibold text-slate-900">Colour Theme</h3>
+          </div>
+          <span className="text-xs text-slate-400">Applies instantly across workspace</span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {MERIDIAN_THEMES.map((t) => {
+            const active = theme === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setTheme(t.id)}
+                className={`rounded-xl p-4 border text-left transition ${
+                  active
+                    ? 'border-slate-900 bg-slate-50 ring-2 ring-slate-900/10'
+                    : 'border-slate-200 bg-white hover:border-slate-300'
+                }`}
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center space-x-2.5">
+                    <div className="flex -space-x-1.5">
+                      <span
+                        className="h-5 w-5 rounded-full ring-2 ring-white"
+                        style={{ backgroundColor: t.swatchSidebar }}
+                      />
+                      <span
+                        className="h-5 w-5 rounded-full ring-2 ring-white"
+                        style={{ backgroundColor: t.swatchPrimary }}
+                      />
+                    </div>
+                    <span className="text-sm font-semibold text-slate-900">{t.name}</span>
+                  </div>
+                  {active && <CheckCircle2 className="h-4 w-4 text-emerald-600" />}
+                </div>
+                <p className="text-xs text-slate-500 leading-relaxed">{t.description}</p>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Live API Readiness Checklist */}
@@ -267,7 +317,7 @@ export default function SettingsPage() {
 
           <button
             type="submit"
-            className="flex items-center space-x-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 transition shadow-sm shadow-blue-600/20"
+            className="flex items-center space-x-2 rounded-xl theme-btn-primary px-5 py-2.5 text-sm font-semibold shadow-sm"
           >
             <Save className="h-4 w-4" />
             <span>Save Preferences</span>

@@ -18,6 +18,7 @@ import {
 import { getDashboardData, triggerDailyInsight } from '@/lib/api';
 import { IntelligenceDashboardData, EventItem } from '@/lib/types';
 import { useAuth } from '@/lib/authContext';
+import { useTheme } from '@/lib/themeContext';
 
 const defaultFallbackData: IntelligenceDashboardData = {
   healthScore: 88.5,
@@ -84,6 +85,7 @@ function getGreeting(): string {
 
 export default function IntelligenceDashboard() {
   const { user } = useAuth();
+  const { activeTheme } = useTheme();
   const [data, setData] = useState<IntelligenceDashboardData>(defaultFallbackData);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -138,7 +140,7 @@ export default function IntelligenceDashboard() {
       {/* Header Row */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+          <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: activeTheme.swatchPrimary }}>
             {new Date().toLocaleDateString('en-US', {
               weekday: 'long',
               month: 'long',
@@ -159,13 +161,13 @@ export default function IntelligenceDashboard() {
             disabled={refreshing}
             className="flex items-center space-x-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition disabled:opacity-50 shadow-xs"
           >
-            <RefreshCw className={`h-4 w-4 text-blue-600 ${refreshing ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} style={{ color: activeTheme.swatchPrimary }} />
             <span>{refreshing ? 'Updating...' : 'Refresh Briefing'}</span>
           </button>
 
           <Link
             href="/assistant"
-            className="flex items-center space-x-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 transition shadow-sm shadow-blue-600/20"
+            className="flex items-center space-x-2 rounded-xl theme-btn-primary px-4 py-2.5 text-sm font-semibold shadow-sm"
           >
             <MessageSquare className="h-4 w-4" />
             <span>Ask Assistant</span>
@@ -265,7 +267,10 @@ export default function IntelligenceDashboard() {
             </span>
           </div>
 
-          <div className="border-l-4 border-blue-600 bg-blue-50/40 pl-4 pr-4 py-3.5 rounded-r-xl text-[15px] text-slate-700 leading-relaxed">
+          <div
+            className="border-l-4 bg-slate-50/80 pl-4 pr-4 py-3.5 rounded-r-xl text-[15px] text-slate-700 leading-relaxed"
+            style={{ borderLeftColor: activeTheme.swatchPrimary }}
+          >
             {data.todayBriefing}
           </div>
 
@@ -307,7 +312,7 @@ export default function IntelligenceDashboard() {
         <div className="space-y-6">
           <div className="studio-card p-6 flex flex-col items-center text-center">
             <div className="flex items-center space-x-2 text-sm font-semibold text-slate-800 mb-4 self-start">
-              <Activity className="h-4 w-4 text-blue-600" />
+              <Activity className="h-4 w-4" style={{ color: activeTheme.swatchPrimary }} />
               <span>Consistency Index</span>
             </div>
 
@@ -319,7 +324,7 @@ export default function IntelligenceDashboard() {
                   cy="50"
                   r="42"
                   fill="none"
-                  stroke="#2563eb"
+                  stroke={activeTheme.swatchPrimary}
                   strokeWidth="7"
                   strokeLinecap="round"
                   strokeDasharray={circumference}
@@ -384,7 +389,8 @@ export default function IntelligenceDashboard() {
           </div>
           <Link
             href="/assistant"
-            className="text-sm font-medium text-blue-600 hover:underline flex items-center gap-1"
+            className="text-sm font-medium hover:underline flex items-center gap-1"
+            style={{ color: activeTheme.swatchPrimary }}
           >
             Query history <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>

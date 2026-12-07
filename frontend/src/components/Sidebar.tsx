@@ -30,11 +30,11 @@ export const Sidebar: React.FC = () => {
   ];
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden md:flex w-64 flex-col bg-[#0f172a] text-slate-100 border-r border-slate-800/80">
+    <aside className="fixed inset-y-0 left-0 z-40 hidden md:flex w-64 flex-col theme-sidebar text-slate-100 border-r transition-colors duration-200">
       {/* Brand Header */}
-      <div className="flex h-16 items-center px-5 border-b border-slate-800/80">
+      <div className="flex h-16 items-center px-5 border-b border-white/10">
         <Link href="/" className="flex items-center space-x-3 group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-teal-400 text-white text-base font-bold tracking-tight shadow-md shadow-blue-900/30 transition group-hover:scale-105">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl theme-logo text-white text-base font-bold tracking-tight shadow-md transition group-hover:scale-105">
             M
           </div>
           <div>
@@ -48,7 +48,7 @@ export const Sidebar: React.FC = () => {
 
       {/* Nav List */}
       <div className="flex-1 overflow-y-auto px-3.5 py-5 space-y-1">
-        <div className="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+        <div className="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-400/70">
           Workspace
         </div>
 
@@ -62,15 +62,15 @@ export const Sidebar: React.FC = () => {
               href={item.href}
               className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
                 isActive
-                  ? 'bg-blue-600 text-white font-semibold shadow-md shadow-blue-950/40'
-                  : 'text-slate-300 hover:bg-slate-800/70 hover:text-white'
+                  ? 'theme-sidebar-item-active font-semibold shadow-md'
+                  : 'text-slate-300 theme-sidebar-item hover:text-white'
               }`}
             >
               <div className="flex items-center space-x-3">
                 <Icon className={`h-[18px] w-[18px] ${isActive ? 'text-white' : 'text-slate-400'}`} />
                 <span>{item.name}</span>
               </div>
-              {!isActive && <span className={`h-1.5 w-1.5 rounded-full ${item.dot} opacity-70`} />}
+              {!isActive && <span className={`h-1.5 w-1.5 rounded-full ${item.dot} opacity-75`} />}
             </Link>
           );
         })}
@@ -90,13 +90,13 @@ export const Sidebar: React.FC = () => {
       )}
 
       {/* Bottom Auth / Settings Links */}
-      <div className="p-3.5 border-t border-slate-800/80 space-y-1">
+      <div className="p-3.5 border-t border-white/10 space-y-1">
         <Link
           href="/login"
           className={`flex items-center space-x-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
             pathname === '/login'
-              ? 'bg-slate-800 text-white'
-              : 'text-slate-300 hover:bg-slate-800/70 hover:text-white'
+              ? 'theme-sidebar-item-active'
+              : 'text-slate-300 theme-sidebar-item hover:text-white'
           }`}
         >
           <LogIn className="h-[18px] w-[18px] text-slate-400" />
@@ -107,8 +107,8 @@ export const Sidebar: React.FC = () => {
           href="/settings"
           className={`flex items-center space-x-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
             pathname === '/settings'
-              ? 'bg-blue-600 text-white font-semibold'
-              : 'text-slate-300 hover:bg-slate-800/70 hover:text-white'
+              ? 'theme-sidebar-item-active font-semibold'
+              : 'text-slate-300 theme-sidebar-item hover:text-white'
           }`}
         >
           <Settings className={`h-[18px] w-[18px] ${pathname === '/settings' ? 'text-white' : 'text-slate-400'}`} />
